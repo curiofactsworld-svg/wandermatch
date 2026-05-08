@@ -11,6 +11,7 @@ import {
 import { Star, Clock, Users, ChevronUp, X, Heart, Zap } from 'lucide-react';
 import type { Experience } from '@/lib/types';
 import { styleEmoji, styleLabel } from '@/lib/data';
+import BookingModal from '@/components/BookingModal';
 
 interface SwipeCardProps {
   experience: Experience;
@@ -35,6 +36,7 @@ export default function SwipeCard({
   index,
 }: SwipeCardProps) {
   const [expanded, setExpanded] = useState(false);
+  const [booking, setBooking] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const constraintsRef = useRef(null);
@@ -92,8 +94,7 @@ export default function SwipeCard({
   }
 
   function handleSuperLikeBtn() {
-    animate(y, -600, { duration: 0.35 });
-    setTimeout(onSuperLike, 350);
+    setBooking(true);
   }
 
   const cardScale = isTop ? 1 : 1 - index * 0.04;
@@ -290,6 +291,15 @@ export default function SwipeCard({
               className={`text-white transition-transform ${expanded ? 'rotate-180' : ''}`}
             />
           </motion.button>
+        )}
+
+        {/* Booking modal */}
+        {isTop && (
+          <BookingModal
+            isOpen={booking}
+            experience={experience}
+            onClose={() => setBooking(false)}
+          />
         )}
 
         {/* Expanded detail panel */}

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Star, Calendar, Send, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import BottomNav from '@/components/BottomNav';
+import BookingModal from '@/components/BookingModal';
 import { initialMatches } from '@/lib/data';
 import type { Match } from '@/lib/types';
 
@@ -19,6 +20,7 @@ function timeAgo(date: Date): string {
 
 function ChatPanel({ match, onClose }: { match: Match; onClose: () => void }) {
   const [msg, setMsg] = useState('');
+  const [booking, setBooking] = useState(false);
   const [messages, setMessages] = useState([
     { from: 'them', text: match.lastMessage || 'Salut ! Hâte de voyager ensemble 🌍' },
   ]);
@@ -81,7 +83,10 @@ function ChatPanel({ match, onClose }: { match: Match; onClose: () => void }) {
             </span>
           </div>
         </div>
-        <button className="shrink-0 flex items-center gap-1 bg-orange-500 text-white text-xs font-semibold px-3 py-2 rounded-xl">
+        <button
+          onClick={() => setBooking(true)}
+          className="shrink-0 flex items-center gap-1 bg-orange-500 text-white text-xs font-semibold px-3 py-2 rounded-xl"
+        >
           <Calendar size={12} />
           Réserver
         </button>
@@ -113,6 +118,12 @@ function ChatPanel({ match, onClose }: { match: Match; onClose: () => void }) {
           </div>
         ))}
       </div>
+
+      <BookingModal
+        isOpen={booking}
+        experience={match.experience}
+        onClose={() => setBooking(false)}
+      />
 
       {/* Input */}
       <div className="flex items-center gap-3 px-5 py-4 border-t border-gray-100 pb-8">
