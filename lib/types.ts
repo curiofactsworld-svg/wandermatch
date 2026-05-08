@@ -1,69 +1,74 @@
-export type TravelStyle =
-  | 'aventure'
-  | 'culture'
-  | 'gastronomie'
-  | 'plage'
-  | 'nature'
-  | 'luxe'
-  | 'backpacker'
-  | 'photographie';
+export type PersonalityStyle =
+  | 'aventurier' | 'calme' | 'festif' | 'culturel'
+  | 'foodie' | 'sportif' | 'artiste' | 'nature' | 'urbain' | 'famille';
 
-export interface Guide {
+export type AccommodationType =
+  | 'chambre_privee' | 'appartement_entier' | 'maison' | 'studio';
+
+export interface Accommodation {
+  type: AccommodationType;
+  description: string;
+  pricePerNight: number;
+  maxGuests: number;
+  amenities: string[];
+  photos: string[];
+}
+
+export interface Host {
   id: string;
   name: string;
+  age: number;
   avatar: string;
-  rating: number;
-  trips: number;
-  languages: string[];
-}
-
-export interface Experience {
-  id: string;
-  title: string;
-  location: string;
+  city: string;
   country: string;
   flag: string;
-  image: string;
-  type: TravelStyle[];
-  price: number;
-  currency: string;
+  bio: string;
+  tagline: string;
+  personalityStyle: PersonalityStyle[];
+  languages: string[];
+  accommodation: Accommodation;
+  localExperiences: string[];
   rating: number;
   reviewCount: number;
-  guide: Guide;
-  description: string;
-  duration: string;
-  groupSize: string;
-  tags: string[];
-  highlights: string[];
+  responseTime: string;
+  guestsHosted: number;
+  isAmbassador: boolean;
+  memberSince: string;
+  verified: boolean;
 }
 
-export interface TravelerProfile {
+export interface Traveler {
   id: string;
   name: string;
   age: number;
   avatar: string;
   bio: string;
-  travelStyle: TravelStyle[];
-  visitedCount: number;
-  upcomingDestination: string;
+  personalityStyle: PersonalityStyle[];
   languages: string[];
+  visitedCount: number;
+}
+
+export interface Message {
+  id: string;
+  from: 'me' | 'them';
+  text: string;
+  timestamp: Date;
 }
 
 export interface Match {
   id: string;
-  traveler: TravelerProfile;
-  experience: Experience;
-  timestamp: Date;
+  host: Host;
+  compatibility: number;
+  matchedAt: Date;
+  messages: Message[];
+  bookingUnlocked: boolean;
   hasUnread: boolean;
-  lastMessage?: string;
 }
 
-export interface UserProfile {
-  name: string;
-  age: number;
-  avatar: string;
-  bio: string;
-  travelStyle: TravelStyle[];
-  visitedCount: number;
-  languages: string[];
+export interface FlightSearch {
+  origin: string;
+  destination: string;
+  departDate: string;
+  returnDate: string;
+  passengers: number;
 }
