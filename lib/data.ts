@@ -1,0 +1,263 @@
+import type { Experience, TravelerProfile, Match, UserProfile } from './types';
+
+export const currentUser: UserProfile = {
+  name: 'Alex',
+  age: 28,
+  avatar: 'https://i.pravatar.cc/150?img=11',
+  bio: 'Adepte du slow travel et des rencontres authentiques 🌍',
+  travelStyle: ['aventure', 'culture', 'gastronomie'],
+  visitedCount: 23,
+  languages: ['Français', 'Anglais', 'Espagnol'],
+};
+
+export const experiences: Experience[] = [
+  {
+    id: '1',
+    title: 'Cérémonie du thé chez l\'habitant',
+    location: 'Kyoto, Gion',
+    country: 'Japon',
+    flag: '🇯🇵',
+    image: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80',
+    type: ['culture', 'gastronomie'],
+    price: 65,
+    currency: '€',
+    rating: 4.97,
+    reviewCount: 312,
+    guide: {
+      id: 'g1',
+      name: 'Yuki Tanaka',
+      avatar: 'https://i.pravatar.cc/150?img=47',
+      rating: 4.99,
+      trips: 847,
+      languages: ['Japonais', 'Anglais', 'Français'],
+    },
+    description:
+      'Vivez une authentique cérémonie du thé dans la maison de thé familiale de Yuki, transmise depuis 4 générations dans le quartier historique de Gion.',
+    duration: '2h',
+    groupSize: '2-6 pers.',
+    tags: ['Traditionnel', 'Intime', 'Culturel'],
+    highlights: ['Tenue yukata fournie', 'Wagashi maison', 'Jardin zen privé'],
+  },
+  {
+    id: '2',
+    title: 'Trek au cœur des rizières de Bali',
+    location: 'Ubud, Tegallalang',
+    country: 'Indonésie',
+    flag: '🇮🇩',
+    image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80',
+    type: ['aventure', 'nature', 'photographie'],
+    price: 45,
+    currency: '€',
+    rating: 4.93,
+    reviewCount: 528,
+    guide: {
+      id: 'g2',
+      name: 'Wayan Sari',
+      avatar: 'https://i.pravatar.cc/150?img=32',
+      rating: 4.95,
+      trips: 1203,
+      languages: ['Balinais', 'Indonésien', 'Anglais'],
+    },
+    description:
+      'Réveillez-vous à l\'aube et suivez Wayan à travers les terrasses de riz sculptées dans la colline, ponctué d\'un petit-déjeuner paysan.',
+    duration: '4h',
+    groupSize: '2-8 pers.',
+    tags: ['Lever de soleil', 'Nature', 'Authentique'],
+    highlights: ['Petit-déj balinais', 'Visite temple caché', 'Spots photo exclusifs'],
+  },
+  {
+    id: '3',
+    title: 'Dîner sur les toits de Marrakech',
+    location: 'Marrakech, Médina',
+    country: 'Maroc',
+    flag: '🇲🇦',
+    image: 'https://images.unsplash.com/photo-1539020140153-e479b8b22e34?w=600&q=80',
+    type: ['gastronomie', 'culture', 'luxe'],
+    price: 85,
+    currency: '€',
+    rating: 4.91,
+    reviewCount: 203,
+    guide: {
+      id: 'g3',
+      name: 'Fatima El Mansouri',
+      avatar: 'https://i.pravatar.cc/150?img=5',
+      rating: 4.98,
+      trips: 456,
+      languages: ['Arabe', 'Français', 'Anglais'],
+    },
+    description:
+      'Fatima vous accueille sur sa terrasse privée pour un festin marocain préparé avec des épices du souk, vue imprenable sur les toits de la médina.',
+    duration: '3h',
+    groupSize: '2-10 pers.',
+    tags: ['Coucher de soleil', 'Gastronomique', 'Rooftop'],
+    highlights: ['7 plats traditionnels', 'Thé à la menthe', 'Cours de cuisine offert'],
+  },
+  {
+    id: '4',
+    title: 'Surf & vie de village au Costa Rica',
+    location: 'Santa Teresa',
+    country: 'Costa Rica',
+    flag: '🇨🇷',
+    image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&q=80',
+    type: ['aventure', 'plage', 'nature'],
+    price: 120,
+    currency: '€',
+    rating: 4.88,
+    reviewCount: 178,
+    guide: {
+      id: 'g4',
+      name: 'Carlos Mora',
+      avatar: 'https://i.pravatar.cc/150?img=60',
+      rating: 4.90,
+      trips: 634,
+      languages: ['Espagnol', 'Anglais'],
+    },
+    description:
+      'Une journée complète avec Carlos : surf au lever du soleil, déjeuner chez sa mère, balade dans la jungle et feu de camp en bord de mer.',
+    duration: '1 jour',
+    groupSize: '2-5 pers.',
+    tags: ['Surf', 'Pura Vida', 'Nature'],
+    highlights: ['Cours de surf', 'Lunch maison', 'Observation faune'],
+  },
+  {
+    id: '5',
+    title: 'Nuit sous les étoiles en Patagonie',
+    location: 'Torres del Paine',
+    country: 'Chili',
+    flag: '🇨🇱',
+    image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&q=80',
+    type: ['aventure', 'nature', 'photographie'],
+    price: 195,
+    currency: '€',
+    rating: 4.99,
+    reviewCount: 89,
+    guide: {
+      id: 'g5',
+      name: 'Valentina Reyes',
+      avatar: 'https://i.pravatar.cc/150?img=16',
+      rating: 5.0,
+      trips: 213,
+      languages: ['Espagnol', 'Anglais', 'Allemand'],
+    },
+    description:
+      'Trek d\'une journée avec bivouac au pied des torres. Valentina, guide certifiée, vous emmène là où les touristes ne vont pas.',
+    duration: '2 jours',
+    groupSize: '2-4 pers.',
+    tags: ['Trekking', 'Astronomie', 'Sauvage'],
+    highlights: ['Bivouac équipé', 'Astronomie guidée', 'Photos aurores possibles'],
+  },
+  {
+    id: '6',
+    title: 'Marché et cuisine vietnamienne à Hội An',
+    location: 'Hội An, Vieille ville',
+    country: 'Vietnam',
+    flag: '🇻🇳',
+    image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&q=80',
+    type: ['gastronomie', 'culture', 'backpacker'],
+    price: 35,
+    currency: '€',
+    rating: 4.95,
+    reviewCount: 891,
+    guide: {
+      id: 'g6',
+      name: 'Linh Nguyen',
+      avatar: 'https://i.pravatar.cc/150?img=23',
+      rating: 4.97,
+      trips: 2100,
+      languages: ['Vietnamien', 'Anglais', 'Français'],
+    },
+    description:
+      'Avec Linh, explorez le marché central à l\'aube, puis cuisinez ensemble 5 plats emblématiques dans sa maison de la vieille ville classée UNESCO.',
+    duration: '4h',
+    groupSize: '2-8 pers.',
+    tags: ['Marché', 'Cuisine', 'UNESCO'],
+    highlights: ['Marché à l\'aube', '5 recettes', 'Dégustation incluse'],
+  },
+];
+
+export const travelers: TravelerProfile[] = [
+  {
+    id: 't1',
+    name: 'Sofia',
+    age: 26,
+    avatar: 'https://i.pravatar.cc/150?img=47',
+    bio: 'Photographe nomade, à la recherche de lumières uniques et de saveurs locales 📸',
+    travelStyle: ['photographie', 'culture', 'gastronomie'],
+    visitedCount: 31,
+    upcomingDestination: 'Kyoto',
+    languages: ['Français', 'Anglais', 'Italien'],
+  },
+  {
+    id: 't2',
+    name: 'Marco',
+    age: 31,
+    avatar: 'https://i.pravatar.cc/150?img=60',
+    bio: 'Guide de montagne le weekend, globe-trotter le reste du temps 🏔️',
+    travelStyle: ['aventure', 'nature', 'backpacker'],
+    visitedCount: 47,
+    upcomingDestination: 'Patagonie',
+    languages: ['Espagnol', 'Anglais', 'Français'],
+  },
+  {
+    id: 't3',
+    name: 'Camille',
+    age: 29,
+    avatar: 'https://i.pravatar.cc/150?img=25',
+    bio: 'Food blogger & slow traveler. Je voyage avec les sens 🍜',
+    travelStyle: ['gastronomie', 'culture', 'luxe'],
+    visitedCount: 19,
+    upcomingDestination: 'Marrakech',
+    languages: ['Français', 'Anglais'],
+  },
+];
+
+export const initialMatches: Match[] = [
+  {
+    id: 'm1',
+    traveler: travelers[0],
+    experience: experiences[0],
+    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
+    hasUnread: true,
+    lastMessage: 'Hâte de partager cette cérémonie ! Tu pars quand pour Kyoto ?',
+  },
+  {
+    id: 'm2',
+    traveler: travelers[2],
+    experience: experiences[2],
+    timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000),
+    hasUnread: false,
+    lastMessage: 'J\'ai réservé pour le 15 juin ! On se retrouve là-bas ?',
+  },
+];
+
+export function computeCompatibility(
+  userStyle: string[],
+  experienceType: string[]
+): number {
+  const matches = experienceType.filter((t) => userStyle.includes(t)).length;
+  const base = (matches / experienceType.length) * 80;
+  const bonus = matches > 1 ? 15 : 5;
+  return Math.min(99, Math.round(base + bonus));
+}
+
+export const styleEmoji: Record<string, string> = {
+  aventure: '🧗',
+  culture: '🏛️',
+  gastronomie: '🍽️',
+  plage: '🏖️',
+  nature: '🌿',
+  luxe: '✨',
+  backpacker: '🎒',
+  photographie: '📸',
+};
+
+export const styleLabel: Record<string, string> = {
+  aventure: 'Aventure',
+  culture: 'Culture',
+  gastronomie: 'Gastro',
+  plage: 'Plage',
+  nature: 'Nature',
+  luxe: 'Luxe',
+  backpacker: 'Backpacker',
+  photographie: 'Photo',
+};
